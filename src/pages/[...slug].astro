@@ -3,7 +3,7 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SeriesBanner from '../components/series/SeriesBanner.astro';
 import SeriesNav from '../components/series/SeriesNav.astro';
-import { seriesConfig } from '../data/series';
+import { getSeries } from '../data/series';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
@@ -18,7 +18,7 @@ interface Props {
 }
 
 const { post } = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
 const baseUrl = import.meta.env.BASE_URL;
 const published = post.data.pubDate.toLocaleDateString('zh-CN', {
   year: 'numeric',
@@ -27,6 +27,7 @@ const published = post.data.pubDate.toLocaleDateString('zh-CN', {
 });
 
 const seriesId = post.data.series;
+const seriesConfig = seriesId ? getSeries(seriesId) : undefined;
 const seriesPosts = seriesId
   ? (await getCollection('blog', (entry) => entry.data.series === seriesId)).sort(
       (a, b) => (a.data.seriesOrder ?? 0) - (b.data.seriesOrder ?? 0)
@@ -36,14 +37,14 @@ const seriesIndex = seriesPosts.findIndex((entry) => entry.id === post.id);
 const seriesPrev = seriesIndex > 0 ? seriesPosts[seriesIndex - 1] : null;
 const seriesNext =
   seriesIndex >= 0 && seriesIndex < seriesPosts.length - 1 ? seriesPosts[seriesIndex + 1] : null;
-const seriesPart = seriesConfig.parts.find((part) => part.order === post.data.seriesPart);
+const seriesPart = seriesConfig?.parts.find((part) => part.order === post.data.seriesPart);
 const isAppendix = post.data.seriesOrder === 99;
 ---
 
 <BaseLayout title={post.data.title} description={post.data.description}>
   <article>
     {
-      seriesId && (
+      seriesId && seriesConfig && (
         <SeriesBanner
           seriesId={seriesId}
           seriesTitle={seriesConfig.title}
@@ -91,12 +92,26 @@ const isAppendix = post.data.seriesOrder === 99;
       </div>
     </header>
 
+    {seriesId === 'microelectronics' && (
+      <nav class="mb-8 rounded-xl border border-zinc-200 px-4 py-3 text-sm dark:border-zinc-800" aria-label="本篇目录">
+        <div class="mb-2 flex justify-between gap-2 font-semibold">
+          <span>本篇目录</span>
+          <a href={`${baseUrl}series/${seriesId}/`} class="text-teal-700 dark:text-teal-400">全系列与阅读路径 ↗</a>
+        </div>
+        <ol class="list-decimal space-y-1 pl-5 text-zinc-600 dark:text-zinc-300">
+          {headings.filter(({ depth }) => depth === 2).map(({ slug, text }) => (
+            <li><a class="hover:underline" href={`#${slug}`}>{text}</a></li>
+          ))}
+        </ol>
+      </nav>
+    )}
+
     <div class="post-content">
       <Content />
     </div>
 
     {
-      seriesId && (
+      seriesConfig && (
         <SeriesNav prev={seriesPrev} next={seriesNext} seriesTitle={seriesConfig.title} />
       )
     }

@@ -1,11 +1,14 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { seriesConfig } from '../../data/series';
+import { allSeries, getSeries } from '../../data/series';
 
 export function getStaticPaths() {
-  return [{ params: { id: seriesConfig.id } }];
+  return allSeries.map(({ id }) => ({ params: { id } }));
 }
+
+const seriesConfig = getSeries(Astro.params.id!);
+const isMicro = seriesConfig.id === 'microelectronics';
 
 const posts = (await getCollection('blog', (entry) => entry.data.series === seriesConfig.id)).sort(
   (a, b) => (a.data.seriesOrder ?? 0) - (b.data.seriesOrder ?? 0)
@@ -35,6 +38,16 @@ function labelFor(order: number) {
       <p class="series-index-kicker">连载 · {bodyPosts.length} 篇 + 附录</p>
       <h1>{seriesConfig.title}</h1>
       <p>{seriesConfig.description}</p>
+      {isMicro && (
+        <nav class="mt-5 flex flex-wrap gap-2 text-sm font-semibold" aria-label="直接阅读">
+          {[[0, '从导论开始'], [25, '整机设计'], [99, '课件索引与自测']].map(([order, label]) => (
+            <a class="rounded-lg border border-teal-600 px-3 py-2 text-teal-700 hover:underline dark:text-teal-400"
+              href={`${baseUrl}${byOrder.get(Number(order))?.id}/`}>{label}</a>
+          ))}
+          <a class="rounded-lg border border-zinc-400 px-3 py-2 hover:underline"
+            href={`${baseUrl}2026-12-21-microelectronics/`}>单篇速查</a>
+        </nav>
+      )}
     </header>
 
     <section class="series-index-paths">
@@ -48,7 +61,7 @@ function labelFor(order: number) {
               {path.orders.map((order) => {
                 const post = byOrder.get(order);
                 return post ? (
-                  <a href={`${baseUrl}${post.id}/`}>{labelFor(order)}</a>
+                  <a href={`${baseUrl}${post.id}/`} title={post.data.title}>{labelFor(order)}</a>
                 ) : (
                   <span>{labelFor(order)}（待写）</span>
                 );
@@ -65,7 +78,7 @@ function labelFor(order: number) {
           <h2>{group.title}</h2>
           <p class="series-index-summary">{group.summary}</p>
           {group.posts.length > 0 ? (
-            <ol class="series-index-list">
+            <ol class="series-index-list" style={isMicro ? 'list-style: none; padding-left: 0' : undefined}>
               {group.posts.map((post) => (
                 <li>
                   <a href={`${baseUrl}${post.id}/`}>

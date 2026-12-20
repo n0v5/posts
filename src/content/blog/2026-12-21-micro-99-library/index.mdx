@@ -1,0 +1,174 @@
+---
+title: "附录｜课程对照、公式边界、习题与延伸阅读"
+pubDate: 2026-12-21
+description: "按课件、物理量、工程问题和学科查找章节，附带解答的跨章练习、教材、论文与可复现实验。"
+tags: ["微电子学", "集成电路", "复习"]
+series: microelectronics
+seriesPart: 6
+seriesOrder: 99
+---
+
+备考想在一页里找主要知识点，先看[《微电子学概论》开卷速查](/posts/2026-12-21-microelectronics/)。本页给出同一门课与各篇的对应、常用估算的边界和跨章节练习。每一道题都可以先口算数量级，再展开答案。整套目录在[系列首页](/posts/series/microelectronics/)。
+
+## 课件对照表
+
+依据北京大学黄鹏、张兴老师 2026 年《微电子学概论》14 份课件，共 553 页。页码从每份 PDF 的第一页计。系列在此基础上扩展了量子统计、非平衡输运、噪声、射频、架构、量产与研究方法等主题。产业算例中只有明确列出原始出处的经营数据来自企业披露，其他示例参数用于推演。
+
+| 课件 | 定位 | 延伸阅读 |
+| --- | --- | --- |
+| 绪论 1 | 19–26 页术语，38–48 页发展史 | [集成与分工](/posts/2026-12-21-micro-00-map/)、[缩放](/posts/2026-12-21-micro-06-scaling/) |
+| 绪论 2 | 3–16 页产业链，18–23 页国内情况，31–38 页分类 | [全球产业链](/posts/2026-12-21-micro-22-industry/)、[成本与财报](/posts/2026-12-21-micro-23-economics/) |
+| C0201 | 6–23 页能带、掺杂，24–32 页载流子输运 | [能带](/posts/2026-12-21-micro-01-bands/)、[统计与霍尔](/posts/2026-12-21-micro-02-statistics/)、[连续性方程](/posts/2026-12-21-micro-03-transport/) |
+| C0202 | 4–14 页平衡，16–26 页偏置、击穿与电路 | [PN 结与接触](/posts/2026-12-21-micro-04-junctions/)、[功率器件](/posts/2026-12-21-micro-07-power/) |
+| C0203 | 7–16 页 MOS 电容，23–34 页晶体管，35–42 页微缩 | [场效应](/posts/2026-12-21-micro-05-mos/)、[缩放与模拟](/posts/2026-12-21-micro-06-scaling/) |
+| C0204 | 4–16 页 BJT 和 TFT，17–35 页光电 | [双极管](/posts/2026-12-21-micro-07-power/)、[光电子与显示](/posts/2026-12-21-micro-08-optics/) |
+| C0301 | 9–18 页开关，22–32 页逻辑设计和缩放 | [逻辑门与时序](/posts/2026-12-21-micro-13-logic/)、[三输入与非门布局](/posts/2026-12-21-micro-16-eda/) |
+| C0302 | 7–20 页共源与运放，21–23 页成本和题图 | [偏置与反馈](/posts/2026-12-21-micro-10-analog/)、[转换器](/posts/2026-12-21-micro-11-data/)、[经济模型](/posts/2026-12-21-micro-23-economics/) |
+| C0303 | 12–21 页 RAM，23–31 页 Flash 及新存储 | [存储层次](/posts/2026-12-21-micro-14-memory/)、[新器件物理](/posts/2026-12-21-micro-24-research/) |
+| C0304 | 9–25 页 AI 平台，27–36 页存算与类脑 | [架构和带宽](/posts/2026-12-21-micro-15-compute/)、[研究路线](/posts/2026-12-21-micro-24-research/) |
+| C0401 | 7–19 页图形转移，20–30 页掺杂 | [材料与热预算](/posts/2026-12-21-micro-17-materials/)、[光刻与刻蚀](/posts/2026-12-21-micro-18-lithography/) |
+| C0402 | 2–17 页薄膜，20–32 页双阱 CMOS | [薄膜](/posts/2026-12-21-micro-17-materials/)、[工艺集成](/posts/2026-12-21-micro-19-integration/) |
+| C0403 | 5–19 页版图验证，20–35 页设计风格、EDA | [RTL 到版图](/posts/2026-12-21-micro-16-eda/)、[可测试性](/posts/2026-12-21-micro-21-test/) |
+| C0404 | 4–38 页缩放与挑战，40–81 页系统和新方向 | [器件](/posts/2026-12-21-micro-06-scaling/)、[MEMS](/posts/2026-12-21-micro-09-mems/)、[封装](/posts/2026-12-21-micro-20-package/)、[研究方法](/posts/2026-12-21-micro-24-research/) |
+
+独立于原讲次序，[射频与高速链路](/posts/2026-12-21-micro-12-rf/)补充了模拟电路到通信系统的过渡。[整机综合题](/posts/2026-12-21-micro-25-project/)会同时用到噪声、转换器、嵌入式处理、存储、功耗和制造决策。
+
+## 做题前先统一口径
+
+- $q=1.602176634\times10^{-19}\,\mathrm C$ 取正，电子携带 $-q$。$k_B=1.380649\times10^{-23}\,\mathrm{J/K}$，按电子伏折算约 $8.6173\times10^{-5}\,\mathrm{eV/K}$。室温常取 300 K，热电压 $U_T\simeq25.85\,\mathrm{mV}$。
+- $\varepsilon_0\simeq8.854\times10^{-12}\,\mathrm{F/m}=8.854\times10^{-14}\,\mathrm{F/cm}$。硅相对介电常数近似 11.7，热二氧化硅近似 3.9。浓度从每立方厘米改为每立方米，数值乘 $10^6$。迁移率从平方厘米改为平方米，数值乘 $10^{-4}$。
+- $hc\simeq1240\,\mathrm{eV\,nm}$。$1\,\mathrm{pF}\times1\,\mathrm V$ 约有 624 万个电子的电荷量。$1\,\mathrm{fF}\times1\,\mathrm{mV}$ 只剩约 6.24 个。
+- 功率比用 $10\log_{10}$，相同阻抗下的电压或电流幅值比用 $20\log_{10}$。dBm 以 1 mW 为参照。0 dBm 等于 1 mW，−30 dBm 等于 1 μW。噪声密度以每根号赫兹给出时，要先平方再积分。
+- 小写 b 表示位，大写 B 表示字节，1 B 为 8 bit。1 MB 是 $10^6$ B，1 MiB 是 $2^{20}$ B。MAC 常计乘、加两次运算，比较 TOPS 时先确认是否使用这一口径。
+
+| 看到的关系 | 何时可用 | 第一处要检查的反例 |
+| --- | --- | --- |
+| $np=n_i^2$ | 非简并热平衡 | 光生和正向注入 |
+| $J=qn\mu E$ | 单类载流子、低场漂移项 | 扩散、速度饱和、双载流子 |
+| $W\propto\sqrt{V_{bi}+V_R}$ | 突变耗尽结，反偏幅值 $V_R$ | 缓变结、穿通、高注入 |
+| $I_D=\beta V_{ov}^2/2$ | 长沟道强反型饱和、忽略调制 | 弱反型、速度饱和、接入电阻 |
+| $v_+\simeq v_-$ | 稳定负反馈，环路增益大，输出与输入未越界 | 正反馈、压摆、饱和 |
+| $\sigma_q=\Delta/\sqrt{12}$ | 近似均匀量化误差 | 微弱周期信号、过载 |
+| $P=\alpha CV^2f$ | 只计电容动态损耗，活动率数上升沿 | 时钟未门控、漏电、短路和外部负载 |
+| $Y=e^{-AD_0}$ | 独立均匀致命缺陷 | 缺陷聚集、可修复冗余、参数性失效 |
+| $\theta=PR_\theta$ | 指定环境下达到热稳态 | 窄脉冲、局部热点、热耦合 |
+
+## 十二道跨章练习
+
+<details>
+<summary class="cursor-pointer font-semibold">1．费米能级上移 0.12 eV，热平衡下电子与空穴各改变多少？</summary>
+
+假设温度 300 K、带边不动且仍非简并。电子浓度乘 $e^{0.12/0.02585}\simeq104$，空穴乘其倒数。若两带和费米能级一起刚性上移，能量差没变，浓度都不变。先问谁相对谁移动。
+
+</details>
+
+<details>
+<summary class="cursor-pointer font-semibold">2．怎样从一张结电容图反推出轻掺杂侧浓度？</summary>
+
+对单边突变结，按面积归一的 $c_j=\varepsilon_s/W$，因此 $1/c_j^2=2(V_{bi}+V_R)/(q\varepsilon_s N)$。以反偏幅值为横轴画图，斜率为 $2/(q\varepsilon_s N)$。若实验给的是总电容，斜率还须包含面积平方的倒数。先扣除焊盘寄生再拟合。
+
+</details>
+
+<details>
+<summary class="cursor-pointer font-semibold">3．给反相器上下管同时加宽一倍，延迟会减半吗？</summary>
+
+若负载以固定外部电容为主、驱动电流近似翻倍，接近减半。若相邻门也一起加宽，栅电容和扩散结寄生同步增加，延迟提升有限，动态能量却会增加。画出驱动链再决定哪些量随尺寸变。
+
+</details>
+
+<details>
+<summary class="cursor-pointer font-semibold">4．手机拍摄体育比赛时，为什么不能只靠延长曝光提高信噪比？</summary>
+
+光子统计占优时，信号均值随曝光时间线性增长，噪声标准差随平方根增长。但运动模糊、满阱、帧率和滚动快门畸变都需要检查。若快门已经受运动约束，可考虑更大通光孔径、照明或空间合并，分别牺牲其他指标。
+
+</details>
+
+<details>
+<summary class="cursor-pointer font-semibold">5．一个 100 Ω 源在 300 K、理想 10 kHz 带宽内，热噪声是多少？</summary>
+
+开路电压均方根 $\sqrt{4k_BTRB}\simeq129\,\mathrm{nV}$。接等值无噪声负载时，来自源电阻的电压分量减半，功率为 $k_BTB$。真实负载也会贡献自己的热噪声。
+
+</details>
+
+<details>
+<summary class="cursor-pointer font-semibold">6．一个 1 V 总跨度的 14 位 ADC 多久才能建立到半个码格？</summary>
+
+满幅阶跃、单极点模型下 $t>15\ln2\,RC\simeq10.4RC$。若总源阻抗 $2\,\mathrm{k\Omega}$、采样电容 5 pF，至少约 104 ns。若每周期只有四分之一用于采样，基于该条件的采样率上限约 2.4 MS/s。参考驱动和压摆还可能进一步限制。
+
+</details>
+
+<details>
+<summary class="cursor-pointer font-semibold">7．为什么反射相位可能比反射功率更有用？</summary>
+
+对 50 Ω 线，25 Ω 与 100 Ω 纯电阻负载的反射系数分别为 −1/3 和 +1/3。反射功率相同，反射阶跃方向相反。测相位或看时域回波能区分两种失配，指导增减阻抗。
+
+</details>
+
+<details>
+<summary class="cursor-pointer font-semibold">8．一位存储单元失效概率很低，整片能否直接合格？</summary>
+
+若 100 万个单元独立且每个不良率为百万分之一，全部通过概率约 36.8%。若允许修复任意一位，泊松近似变成 $P(0)+P(1)=2/e$，约 73.6%。实际按行列修复还取决于坏位的空间分布。
+
+</details>
+
+<details>
+<summary class="cursor-pointer font-semibold">9．光刻胶每片都合格，为什么线条仍然接不通？</summary>
+
+胶的线宽只负责一个中间截面。再检查胶和下层的套刻、刻蚀偏差、孔底残留、金属覆盖与填充空洞。安排显影后、刻蚀后、电镀后和电学测试四组数据，找到首次出现系统偏差的步骤。
+
+</details>
+
+<details>
+<summary class="cursor-pointer font-semibold">10．一只芯片有 40 W 持续功耗，环境 40 °C，容许结温 100 °C，热路预算是多少？</summary>
+
+总稳态热阻上限 $(100-40)/40=1.5\,\mathrm{K/W}$。若已知结到散热盖的等效热阻为 0.4 K/W，并且确实是同一串联热路，则剩下界面和散热器约 1.1 K/W。实际先确认分流、热点、风道和功耗随温度变化。
+
+</details>
+
+<details>
+<summary class="cursor-pointer font-semibold">11．为何同一工厂里，小裸片良率高却不一定更赚钱？</summary>
+
+收益要看每片晶圆可售数量乘成交单价，再扣除加工、封测、分摊和机会成本。小裸片可能需要更多测试次数和独立封装，售价又低。若某类设备是瓶颈，还可比较占用该设备每小时能产生的增量贡献。
+
+</details>
+
+<details>
+<summary class="cursor-pointer font-semibold">12．记录仪若把量程扩大一倍，但仍要保留原来的加速度码宽，怎么办？</summary>
+
+ADC 总输入电压跨度不变时，放大链增益要减半。保持加速度每码相同，理想位数要增加一位。实际还要保证输入等效噪声、传感器机械线性范围、满幅失真和校准不确定度跟得上。存储仍用 16 位容器时，12 位换 13 位不必增大每个样本的字节数。
+
+</details>
+
+## 能复查的教材、论文与技术资料
+
+### 按问题找书
+
+| 想深入的问题 | 建议先读 | 接着核查 |
+| --- | --- | --- |
+| 周期势、能带、声子与输运 | Kittel, *Introduction to Solid State Physics* | Ashcroft 与 Mermin, *Solid State Physics* |
+| PN 结、MOS、电容和接触 | Streetman 与 Banerjee, *Solid State Electronic Devices* | Sze 与 Ng, *Physics of Semiconductor Devices*，第 3 版 |
+| 短沟道、缩放与器件物理 | Taur 与 Ning, *Fundamentals of Modern VLSI Devices* | Chenming Hu, *Modern Semiconductor Devices for Integrated Circuits* |
+| 制造与工艺整合 | Plummer、Deal、Griffin, *Silicon VLSI Technology* | Campbell, *The Science and Engineering of Microelectronic Fabrication* |
+| 模拟与射频 | Razavi, *Design of Analog CMOS Integrated Circuits* | Razavi, *RF Microelectronics*，Pozar, *Microwave Engineering* |
+| 数字、存储与微架构 | Rabaey 等, *Digital Integrated Circuits* | Hennessy 与 Patterson, *Computer Architecture: A Quantitative Approach* |
+| 传感、光与电能 | Senturia, *Microsystem Design* | Saleh 与 Teich, *Fundamentals of Photonics*，Erickson 与 Maksimović, *Fundamentals of Power Electronics* |
+
+### 五篇能直接对照正文的论文
+
+1. Shockley, [The Theory of p-n Junctions in Semiconductors and p-n Junction Transistors](https://doi.org/10.1002/j.1538-7305.1949.tb03645.x)，1949。对照第 4、7 篇，重点看边界条件如何把载流子分布连到端口。
+2. Deal 与 Grove, [General Relationship for the Thermal Oxidation of Silicon](https://doi.org/10.1063/1.1713945)，1965。对照第 17 篇，区分界面反应与扩散限制。
+3. Dennard 等, [Design of Ion-Implanted MOSFET's with Very Small Physical Dimensions](https://doi.org/10.1109/JSSC.1974.1050511)，1974。对照第 6 篇，先圈出哪些尺度被假定同比变化。
+4. Pelgrom、Duinmaijer 与 Welbers, [Matching properties of MOS transistors](https://doi.org/10.1109/JSSC.1989.572629)，1989。对照第 6、10 篇，区分位置梯度与局部随机误差。
+5. Williams、Waterman 与 Patterson, [Roofline: An Insightful Visual Performance Model for Multicore Architectures](https://doi.org/10.1145/1498765.1498785)，2009。对照第 15 篇，明确在哪一级存储边界统计字节。
+
+### 四个可以继续动手的实验
+
+**器件与电路。** 打开 [SKY130 公开 PDK](https://skywater-pdk.readthedocs.io/en/main/)，先区分器件列表、工艺层、设计规则和仿真模型。用支持相应模型的电路仿真器固定漏压扫栅压，分别从小信号斜率和恒定电流法估阈值。再换沟道长度和温度，对照第 5 篇。公开 PDK 的适用范围以项目说明为准。
+
+**数字实现。** 用 [Yosys 文档](https://yosyshq.readthedocs.io/projects/yosys/en/latest/)查 SystemVerilog 读入与综合，把第 16 篇的能量模块映射到一个已有标准单元库。用同一库在 [OpenROAD](https://openroad.readthedocs.io/en/latest/) 中比较两组时钟约束下的面积与最差时序裕量。报告必须保留库版本、时钟、输入延迟、输出负载和布线阶段。
+
+**测量。** 参照 [EMVA 1288](https://www.emva.org/standards-technology/emva-1288/) 理解相机参数的测试口径，按第 8 篇取成对原始图像画光子转移曲线。转换器部分可核对 Analog Devices 的 [MT-001](https://www.analog.com/media/en/training-seminars/tutorials/MT-001.pdf) 和 [Analog Dialogue](https://www.analog.com/en/resources/analog-dialogue.html)。同一张图上标出噪声地板、线性段和饱和区。
+
+**技术与产业。** 将 [ASML 光刻原理](https://www.asml.com/en/technology/lithography-principles)、[IEEE IRDS 路线图](https://irds.ieee.org/editions)、[UCIe 规范入口](https://www.uciexpress.org/specifications)、[WSTS 市场数据](https://www.wsts.org/) 和 [中芯国际财务披露](https://www.smics.com/en/site/company_financialSummary) 放在不同证据栏。分别记录厂商原理说明、路线图目标、标准定义、实际行业销售和单家公司业绩。任何从一种证据跳到另一种的推断，都要写清还缺什么中间量。
+
+[回到系列目录](/posts/series/microelectronics/) · [从导论开始](/posts/2026-12-21-micro-00-map/) · [重做整机预算](/posts/2026-12-21-micro-25-project/)
